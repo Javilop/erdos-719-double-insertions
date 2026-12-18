@@ -1,0 +1,576 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=32mm,right=32mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,multirow,xcolor,fancyhdr}
+\usepackage{fontspec,tikz}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Two simultaneous insertions around a packing row},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\linespread{1.29}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-double-insertions}{\texttt{github.com/Javilop/erdos-719-double-insertions}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\tta}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Two simultaneous insertions\\around a packing row\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+We prove the triple covering bound $\tau\le 3\nu$ for families
+of four-sets allowing arbitrarily many rows of a maximum
+packing to have no private replacement. The contacts between
+these exceptional rows are controlled by a graph. Outside this
+class of rows the hypotheses concern only private replacements.
+The proof inserts two members around a common row and replaces
+their other contacts simultaneously. A finite selection lemma
+uses at most six other rows, regardless of the packing size.
+We give two exhaustive checks of that lemma.
+
+\sect{1}{The covering bound}
+Let $\F$ be any finite family of distinct four-sets. A face is
+a triple. Two members \emph{touch} if they share a face, including
+when equal. Otherwise they \emph{avoid} each other. Let $\tau$
+be the least number of faces covering all members by inclusion.
+Fix a maximum packing $M$ of pairwise avoiding members.
+Write $m=\nu=|M|$ and call the elements of $M$ rows.
+
+The \emph{owners} of a member are the rows it touches. A member
+outside $M$ with just one owner is private to that owner. At a
+row $V$, mark each face shared with a private member.
+
+\heading{Theorem 1}
+Choose any $W\subseteq M$. Outside $W$ require three or more
+marks per row, with at most one exception having at least
+two private members. Join $U,U'\in W$ when some member touches
+both. If each connected component of this simple graph contains
+at most one cycle, then $\tau\le3m$.
+
+In particular, no conditions on the private members of the
+rows in $W$ are needed when $|W|\le3$. The factor three
+is the one in~\cite[Conjecture 1.10]{az} for four-sets.
+
+\newsec{2}{A local test and a quantitative bound}
+Write $+,-$ for insertion and deletion of points. Buying a
+face covers all members containing it. Fix
+$B\subseteq W\subseteq M$ and call $W\ol B$ the active rows.
+Buy all four faces of each row in $B$.
+
+Require every row $V$ outside $W$ to have at least two private
+members. At these rows use the purchases in Sections~3--4.
+They cost $3-s(V)$ per row. Put $s=\sum_{V\in M\ol W}s(V)$.
+Rows with one or two marks are called auxiliary. A row with
+three marks can optionally take a discount, in which case
+it is auxiliary too. All other rows outside $W$ are ordinary.
+
+\heading{Condition A}
+For each active $U$ take the graph on the rows $V$ outside $W$
+with $|U\cap V|=2$. Join $V,V'$ if a private member of $V$
+touches a private member of $V'$. Require at most one auxiliary
+row in each connected component.
+
+\heading{Condition B}
+Prescribe two distinct faces of each active row. Together with
+the purchases above these faces must cover every member with
+at least two owners in $W$.
+
+\heading{Theorem 2}
+Under conditions A and B one has
+\[
+                        \tau\le 3m+|B|-s .
+\]
+In particular $|B|\le s$ suffices for the threefold bound.
+The discount choices and the two prescribed faces are part of
+the test. The tests use the given packing and intersections of
+sets. They require no other packing optimization.
+
+\heading{Four unrestricted rows}
+Suppose $|W|=4$, every row outside $W$ has at least three
+marks and some row outside $W$ has exactly three. Put one
+row of $W$ in $B$ and take one discount. There is only one auxiliary row. The three
+active rows admit prescriptions by Section~11, and $s\ge1$
+pays for $B$. Thus $\tau\le3m$.
+
+\newsec{3}{Rows with at least two marks}
+Fix $V\in M\ol W$. Its private members touch pairwise since two
+avoiding ones could replace $V$. If two of them omit different
+points of $V$ then they add the same point $y$. Comparing with
+one of this pair shows that all private members have that tip
+$y$ when there are two or more marks.
+
+Call the five four-subsets of $V+y$ its top. A pair of them
+costs one common face. A singleton costs one arbitrary face.
+Refer to the point $p$ of a marked face $V-p$ as its deletion.
+
+\heading{Four marks}
+Cover the entire top by two pairs and a singleton.
+Here $s(V)=0$.
+
+\heading{Three marks}
+The fifth member of the top, other than $V$ and its three
+private members, cannot belong to $\F$. Each of its four faces
+lies in one of those four members. Thus any second owner
+would touch $V$ or a private member of $V$. With no second owner
+it would be private, giving a fourth mark. Buy the three marked
+faces, with $s(V)=0$. The optional discount is to cover the four
+present members by two pairs instead, with $s(V)=1$.
+
+\heading{Two marks}
+Buy the two marked faces. Of the five members of the top this
+covers $V$ and both private members. If either of the remaining
+two belongs to $\F$, buy their common face, with $s(V)=0$.
+Otherwise take $s(V)=1$.
+
+\heading{Options}
+An uncovered member $T$ touching $V$ lies outside the top.
+Thus $T=V-a+x$ for $x\notin V+y$, and it touches a private
+member $V-p+y$ exactly when $p=a$. This leaves a choice of
+all three deletions $p\in V\cap T$ at an ordinary row. With
+the discount at least two choices remain. With two marks
+both choices remain since their faces were bought.
+
+\newsec{4}{Books and their prices}
+A row outside $W$ with one mark has the form $V=H+d$ with all
+its private members of the form $H+z$ for distinct tips $z$
+outside $V$. We call this a book with base $H$. Buy $H$.
+An uncovered $T$ touching $V$ then has the form
+\[
+                T=V-b+x,\qquad b\in H,\quad x\notin V .
+\]
+It touches $H+z$ exactly when $z=x$. Thus a book with at least
+three tips leaves at least two private options avoiding $T$.
+At such a book take $s(V)=2$.
+
+\heading{Two tips}
+Write them as $e,f$. For distinct $b,c\in H$ call the pair
+$\{b,c\}$ forbidden when
+\[
+                   (V\ol\{b,c\})\cup\{e,f\}\in M .             \tag{1}
+\]
+There is at most one forbidden pair. All candidate rows in
+(1) contain $d,e,f$.
+
+If none exists, the base purchase suffices and $s(V)=2$.
+If one exists, say $\{b,c\}$, buy also $V-b,V-c$, so $s(V)=0$.
+In either case any uncovered $T=V-b+x$ uses a deletion $b$
+which belongs to no forbidden pair.
+
+\heading{An isolated choice}
+If $T$ touches $H+e$, then $T=V-b+e$ and the remaining option is
+$H+f$. Write $H=\{b,c,g\}$. Every other owner of $T$ avoids both
+$V$ and $H+e$. Thus it must omit $c$ or $g$ from $T$, adding
+a point $h$ outside $V+e$. After interchanging $c,g$ if needed,
+this other owner has the form $\{d,g,e,h\}$.
+
+It meets $H+f$ in at most one point. Indeed $h=f$ would give
+the forbidden pair $\{b,c\}$. A private member of this owner
+changes just one point and hence also avoids $H+f$. The argument
+for $T$ touching $H+f$ is symmetric.
+
+\newsec{5}{One insertion and the remaining contacts}
+We use the following selection result from~\cite[Lemma 2 and
+Sections 2--4]{two}. Suppose $T$ has several owners in a packing.
+At each choose two distinct private options touching each other
+and avoiding $T$. Then one can select one option per owner so
+that the selected members avoid each other. The selection step
+applies also to any subset of the owners. Indeed the proof
+uses only the selected rows, their two options and $T$.
+Equivalently, one can restrict the packing to those rows.
+
+\heading{No owner in $W$}
+Every member touches at least one row by maximality. At this
+stage a member $T$ with no owner in $W$ still uncovered would
+be outside $M$. The purchases at every row outside $W$ cover
+the row itself. At each owner of $T$ there are either two private
+options avoiding $T$, or an isolated option as in Section~4.
+
+Fix all isolated options. They avoid one another and the other
+owners' private options. Apply the selection result to the
+remaining owners and insert $T$ along with the choices in place
+of all its owners. Since private members avoid all rows except
+their own, this gives a packing with $m+1$ members.
+
+\heading{One owner in $W$}
+Now buy the prescribed faces. By condition B and the preceding
+argument each still uncovered member $T$ has exactly one owner
+$U$ in $W$. This owner is active, and $T$ is outside $M$.
+We shall show that all such members at $U$ touch pairwise.
+
+This is the step requiring two insertions. If two such members
+$T,S$ avoid one another, then together with $U$ they have the
+following form, up to renaming points. We use strings of
+digits for sets throughout.
+\[
+                 U=0123,\qquad T=1234,\qquad S=0235 .
+\]
+Indeed the two omitted points of $U$ differ, and so do the two
+added points.
+
+\newsec{6}{A finite selection lemma}
+Use $U,T,S$ as in Section~5 and let $\mathcal V$ consist of
+pairwise avoiding four-sets $V$ avoiding $U$ and touching at
+least one of $T,S$. The \emph{primary} target $A$ at $V$ is
+$T$ if $V$ touches $T$, and $S$ otherwise. Call $V$ shared
+when it touches both.
+
+Give each $V$ one list of options. Every option replaces one
+point of $V$ by a point outside $V$ and avoids $U$ and every
+other row of $\mathcal V$. Call an option \emph{live} if it
+avoids both $T$ and $S$.
+
+\heading{Ordinary list}
+With a common tip $y\notin V\cup A$, use
+\[
+                    V-p+y \qquad(p\in V\cap A).
+\]
+There are three options. Indeed $A$ touches $U$, so $V\ne A$.
+
+\heading{Short list}
+With a common tip $y\notin V\cup A$, use two of the three
+deletions $p\in V\cap A$. At a shared row require at least
+one live option.
+
+\heading{Book list}
+Use $H+e,H+f$ with distinct tips outside $V$ and a common
+face $H$ of $V$. Neither target contains $H$. Require at least
+one live option. There is no requirement that both options
+avoid the primary target.
+
+\heading{Lemma 3}
+If all lists are ordinary with at most one exception, which can
+be either short or a book, then there exists a selection of one
+live option per row with all the selected options pairwise
+avoiding.
+
+The ground set is unrestricted. Sections~7--8 give two finite
+proofs by exhaustive computation. The full programs and the
+check record are supplied with this article.
+
+\newsec{7}{Proof by equality patterns}
+An owner of $T$ in $\mathcal V$ contains a triple of $T$ other
+than $123$. Otherwise it would touch $U$. Its form is therefore
+$D\cup\{4,x\}$ for a pair $D$ of $123$ and $x$ outside $U+4$.
+There are three such positions, and three more on the $S$ side:
+\[
+                 124,\ 134,\ 234 \qquad 025,\ 035,\ 235 .
+\]
+Each displayed triple occurs in at most one row. The only shared
+row is $2345$. Enter it at $234$ and leave $235$ empty.
+
+Visit the positions in the displayed order, skipping any unused
+ones. On taking a position choose its fourth point, then the
+deletion pattern and the tip or tips for its list. In a book
+the common deletion is in the displayed triple since otherwise
+the primary target contains the base. Read its tips in order.
+
+Keep $0,\ldots,5$ fixed. For each point read, try every existing
+name and the next unused name, starting with 6. This includes
+every equality pattern by renaming new points in order of first
+occurrence. There are at most thirteen new names. Test avoidance
+of each new row against earlier rows and options, and each new
+option against the other rows seen. This also checks privacy
+against rows entered later. Impose all conditions of Section~6.
+
+At a complete instance try the live options of the first list
+in turn, retaining only options avoiding each earlier selection
+as the recursion proceeds. The empty suffix succeeds. The table
+gives the instances by number of rows and exceptional list.
+All $28\,171\,657$ instances admit a selection.\hfill$\square$
+
+\begin{center}\small
+\begin{tabular}{r@{\qquad}rrr}
+\toprule
+Rows & None & Short & Book\\
+\midrule
+0&1&0&0\\
+1&17&61&236\\
+2&198&1\,372&6\,654\\
+3&1\,750&18\,404&103\,050\\
+4&11\,483&162\,324&1\,022\,892\\
+5&49\,132&878\,452&6\,127\,352\\
+6&104\,445&2\,257\,664&17\,426\,170\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newsec{8}{An independent reduction to minimal obstructions}
+Here is another check of Lemma~3. Suppose there is a
+counterexample and choose one with as few rows as possible.
+Generate the rows first
+from all four-subsets of $\{0,\ldots,11\}$. This suffices since
+there are at most six rows with at most one new point apiece.
+Order by the pair of intersections with $T,S$, unique since
+rows sharing a target triple would touch. Introduce new row
+points in order of occurrence.
+
+\heading{Only two extra names}
+Fix all points of the rows and $0,\ldots,5$. Map any other tips
+to two fresh names, separating the two tips of the possible
+book. No coincidence within a list is introduced. Every contact
+between options persists, since the map is injective on each
+option. Avoidances against rows and targets are unchanged.
+The image is still bad since an avoiding selection there would
+lift to one before the map. A smaller bad subsystem after the
+map would contradict minimality.
+
+\heading{Filtering}
+With the row set fixed, generate all lists at each row, keeping
+their sets of live options. Fix the location of the possible
+exception. Drop a list if it is impossible to block every live
+option by choosing one live option at each other row from the
+union of its remaining lists, ignoring conflicts among these
+choices. Iterate. A minimal bad instance survives since after
+removing any row one can select at all others, and that selection
+must block the removed list.
+
+For row counts
+$1,\ldots,6$ the numbers of row patterns are
+11, 49, 130, 207, 189 and 77. The reduced domains yield
+0, 0, 680, 3768, 14\,596 and 31\,088 profiles, respectively. All admit a
+selection by direct search. This check uses ordinary finite sets
+and groups options by added point or retained triple.
+
+\newsec{9}{How the lists arise}
+Let $T,S$ be two avoiding members still uncovered at the same
+active row $U$ as in Section~5. Take for $\mathcal V$ all their
+owners other than $U$. They are outside $W$.
+
+\heading{Two or more marks}
+Section~3 gives the ordinary list at every ordinary row and a
+short list at an auxiliary row with at least two marks. At a
+shared row with two marks both options avoid both targets
+since the marked faces were bought. At a shared row with the
+discount, there are three marks and each target can exclude
+at most one private member. Include a surviving one in the
+two chosen to avoid the primary target.
+
+\heading{Books}
+Neither target contains the base. Each can touch at most one
+private member. With three or more tips we may therefore choose
+two including a live option. With two tips suppose both options
+are lost. Name the targets so that $T$ touches the row
+$V=H+d$ and touches $H+e$, while $S$ touches $H+f$.
+Then $T=V-b+e$ with $b\in H$.
+
+The active row $U$ is another owner of $T$. By the argument
+of Section~4 we can write
+\[
+  H=\{b,c,g\},\qquad T=\{c,d,g,e\},\qquad U=\{d,g,e,h\}
+\]
+with $h$ outside $V+e$ and $h\ne f$. In particular $U$ meets
+$H+f$ in only $g$. But $S$ differs from $U$ in one point, so
+it cannot touch $H+f$. This contradiction provides the live
+option also for a book with two tips.
+
+The options are private, so all avoidances against other rows
+required by Lemma~3 hold. The designation of the primary target
+in that lemma does not constrain a book list.
+
+\newsec{10}{Finishing the cover}
+Each row of $\mathcal V$ shares exactly two points with $U$
+by Section~7. Partition these rows according to the components
+of the graph of condition A at $U$. Each part contains at most
+one auxiliary row. Apply Lemma~3 to each part separately.
+Options chosen in different parts cannot touch, since a contact
+between private members would give a graph edge.
+
+Remove $U$ and the rows in $\mathcal V$. Insert $T,S$ and one
+chosen private member for each row in $\mathcal V$. The targets
+avoid all retained rows by the definition of the removed rows.
+The options do so by privacy and avoid both targets by selection.
+This gives a packing with $m+1$ members.
+
+\heading{The last face}
+Thus at any active $U$ all remaining members touch pairwise.
+There are only two possible deletions $a,b$ from $U$, since
+the other two faces were prescribed. If just one deletion is
+used, buy the corresponding face of $U$. If both occur, every
+remaining member adds the same point $y$, by comparing with
+a member using the opposite deletion. Buy the face
+\[
+                       (U\ol\{a,b\})+y .
+\]
+An empty list requires no final payment. This costs at most
+three per active row, including its prescribed faces.
+In total the cost is at most
+\[
+       4|B| + 3|W\ol B| + 3|M\ol W| - s = 3m+|B|-s .
+\]
+This proves Theorem~2.\hfill$\square$
+
+\heading{Constructive form}
+Given the packing, classes and prescriptions, compute the
+owners, marks, private members and purchases by intersections.
+The final faces need only the remaining members. Lemma~3
+justifies the construction without requiring a new exhaustive
+computation for each input.
+
+\newsec{11}{Prescribing two faces}
+Two different rows $U,U'$ touched by $T$ share exactly two
+points. Indeed the two different triples of $T$ which they
+contain meet in two points, and the rows avoid each other.
+Writing $D=U\cap U'$, all such members $T$ contain $D$ and
+one point of $U\ol D$. Hence \emph{two} prescribed faces of
+$U$, the faces containing $D$, cover every such $T$ at once.
+
+\heading{Proof of Theorem 1}
+Use $B=\varnothing$ and no optional discounts. Condition A
+holds since at most one auxiliary row exists. Assign each edge
+of the graph on $W$ to one of its endpoints so that each vertex
+receives at most one edge. For a tree orient edges away from an
+arbitrary root. In a component with one cycle orient the cycle
+consistently and all other edges away from it. Assign to the
+head of each edge.
+
+At any head use the two faces containing the common pair.
+At a vertex receiving no edge prescribe any two faces. This
+proves B and Theorem~1.\hfill$\square$
+
+\heading{Further prescriptions}
+It suffices to retain one pair of active owners per remaining
+member with at least two such owners. Repeated edges need be
+assigned only once. One may also assign several edges to a
+row if their common pairs at that row are identical.
+
+Alternatively one may assign individual members to their active
+owners at most twice per owner, prescribing the corresponding
+faces and filling any unused places arbitrarily. Hall's theorem~\cite{hall}
+with two copies of each active row gives the precise test for
+this assignment. Every subfamily of the members to be assigned
+must have at least half as many distinct active owners as it
+has members. These are sufficient tests for condition B.
+
+\newsec{12}{Examples and the role of the exception}
+The bound in~\cite{two} permits a surcharge of one at every row
+with at most one private replacement. Theorem~1 here allows
+arbitrarily many such rows at zero surcharge under its graph
+condition.
+
+\heading{Empty rows with support}
+Take $M=\{0123,1246\}$ and add
+\[
+                       1234,\ 2468,\ 1468,\ 1268 .
+\]
+The first row has no private replacement. The second has three
+marks. The packing is maximum since that second row and its
+three private members all touch each other, and the other two
+members touch. Buying the marked faces and prescribing $013,012$
+at the first row leaves $1234$ for the last payment.
+
+For a connected example take a cycle on $2a$ vertices, $a\ge3$.
+Add two fixed new points to every edge and take alternating
+edges as the rows. A packing corresponds to a matching. All
+rows are empty and the graph of Theorem~1 is an $a$-cycle.
+
+\heading{Two short lists can conflict}
+Return to Section~5. Set $M=\{0123,2346,0256\}$. In
+addition to the rows and targets take precisely the four options
+\[
+\begin{array}{c|cc}
+ V &\multicolumn{2}{c}{\text{private members}}\\ \hline
+2346&2467&2367\\
+0256&2567&0267
+\end{array}
+\]
+Every option avoids both targets, but all four contain $267$.
+No simultaneous selection exists. The packing is maximum.
+At most one option can be taken. Without targets any option
+excludes its owner. One target excludes $U$ and one other row,
+and both targets together exclude all rows.
+
+Thus Lemma~3 cannot allow two arbitrary short lists. This
+example concerns the selection statement. Theorem~1 itself
+applies with $W=M$.
+
+\newsec{13}{Decomposition and verification}
+For a triple system $G$ on $n$ vertices with $h$ edges, take
+$\F$ to consist of the four-point sets spanning all four triples.
+Its packings correspond to edge-disjoint tetrahedra. Deleting a
+minimum face cover gives a tetrahedron-free triple system.
+Under Theorem~1 or Theorem~2 with $|B|\le s$,
+\[
+                 h-3m\le h-\tau\le \ex_3(n,K_4^{(3)}) .
+\]
+The $m$ tetrahedra of a maximum packing and the remaining
+edges as singles give $h-3m$ complete pieces. This proves the
+Erdős--Sauer bound~\cite{bloom,er} for the indicated class in
+rank three. The packing conditions restrict the class of inputs.
+
+\heading{Reproduction}
+The article, source, two exhaustive programs, record of counts
+and cover constructor are at
+\begin{center}
+\repo
+\end{center}
+Run \texttt{python3 -B checks/verify.py} with Python 3.10 or
+later and a C++20 compiler. The computer-assisted part of the
+proof is Lemma~3. The first check enumerates equality patterns.
+The second generates packing rows before their options and
+checks minimal obstructions.
+
+As additional tests, fixing disjoint complement pairs on six
+points gives $35$, $850$ and $4096$ families with a prescribed maximum
+packing of size one, two or three, respectively. All $5627$
+cover constructions tested on them pass direct inclusion and
+budget checks. There are also $2546$ tests on larger samples.
+
+\heading{Credits}
+The private replacements of Davis and contributors~\cite{exch}
+and the selection lemma of~\cite{two} are starting points.
+Javi Lopez directed the investigation with extensive assistance
+from OpenAI Codex for the arguments, searches, programming,
+verification and writing. The author takes responsibility for
+the result.
+
+\newpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{8pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{exch} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/EXCHANGES.md}{Two reductions for the exact Erdős--Sauer problem}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{hall} P. Hall.
+On representatives of subsets.
+Journal of the London Mathematical Society \textbf{10} (1935), 26--30. DOI 10.1112/jlms/s1-10.37.26.
+\bibitem{two} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-two-replacements/blob/01b4d012cbb1bac2886cdc617f5d31caaa56d991/paper.pdf}{Two private replacements in every rank}.
+18 December 2026. \href{https://github.com/Javilop/erdos-719-two-replacements/tree/01b4d012cbb1bac2886cdc617f5d31caaa56d991}{Source and formal development}.
+\end{thebibliography}
+\endgroup
+\end{document}
