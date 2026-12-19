@@ -29,7 +29,9 @@ Bits chosen[6];
 Count cases[3][7], shared[3][7];
 
 bool select_options(int i, int n) {
+    if (i < 0 || i > n || n > 6) throw std::out_of_range("invalid slot range");
     if (i == n) return true;
+    if (i >= 6) throw std::out_of_range("invalid row index");
     const auto& menu = rows[i];
     for (int j = 0; j < menu.size; ++j) {
         const Bits q = menu.option[j];
@@ -134,6 +136,15 @@ void visit(int slot, int n, Bits fresh, bool joint, Type kind) {
 }
 
 void controls() {
+    if (!select_options(6,6)) throw std::runtime_error("terminal slot");
+    auto reject = [](int i, int n) {
+        try { select_options(i,n); }
+        catch (const std::out_of_range&) { return; }
+        throw std::runtime_error("bad range accepted");
+    };
+    reject(-1,1);
+    reject(3,2);
+    reject(6,7);
     // Two short rows, all four options contain 267.
     rows[0] = Menu{92, {212,204,0}, 2};  // 2346: 2467, 2367
     rows[1] = Menu{101,{228,197,0}, 2}; // 0256: 2567, 0267
