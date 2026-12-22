@@ -10,16 +10,30 @@ Given a finite family of four-sets, let τ be the fewest triples covering all of
 
 This gives a partial result on [Erdős Problem 719](https://www.erdosproblems.com/719). Section 13 gives the deduction for tetrahedron decompositions. The article uses the [one-insertion selection lemma](https://github.com/Javilop/erdos-719-two-replacements/tree/01b4d012cbb1bac2886cdc617f5d31caaa56d991). The new step handles two targets together. There are at most six other rows to replace.
 
+## Correction to Section 9, 22 December 2026
+
+The original single-target bound of one requires contact with the book row. Take U = 0123, T = 1234, S = 0235 and V = 0245, with base 245 and tips 1, 3 and 6. Here T misses V and hits pages 1245 and 2345. The other target S hits 2345. This is a local example before the packing contradiction.
+
+The [corrected argument on page 9](paper.pdf#page=9) bounds the **union** of the lost tips by two. When one target eliminates two, both are in U outside V, and the other target eliminates one of these same two. The forbidden-pair purchase in Section 4 handles books with just two tips. Both theorem statements and the finite selection lemma are unchanged.
+
+The Lean proofs [atMostTwo, livePage and menuExists](formal/Books.lean) cover this step on actual finite sets. [Glue.lean](formal/Glue.lean) proves the component argument of Section 10, taking the finite selection lemma and availability of private lists as hypotheses. The [verification guide](checks/README.md) specifies how the written, computational and formal parts fit together.
+
 ## Reproduction
 
 ```sh
 python3 -B checks/verify.py
+python3 -B checks/book.py
+python3 -B checks/menus.py
+cd formal
+lake exe cache get Mathlib.Data.Finset.Card
+lake build
+bash ci/check.sh
 ```
 
 [Verification guide](checks/README.md) · [Expected output](checks/counts.txt) · [File hashes](SHA256SUMS)
 
-Use Python 3.10+ and a C++20 compiler. The proof of Lemma 3 is computer-assisted. One program [enumerates 28,171,657 equality patterns](checks/enumerate.cpp). Another [checks minimal obstructions](checks/cores.py) by generating rows before options. The remaining arguments are written in the article. The [cover constructor](checks/construct.py) takes the maximum packing as an input hypothesis and checks the resulting cover directly.
+Use Python 3.10+, a C++20 compiler and, for the formal part only, Lean 4.36.0 with the pinned Mathlib. The proof of Lemma 3 is computer-assisted. One program [enumerates 28,171,657 equality patterns](checks/enumerate.cpp). Another [checks minimal obstructions](checks/cores.py) by generating rows before options. Written arguments connect these calculations to the general statement. The [cover constructor](checks/construct.py) takes the maximum packing as an input hypothesis and checks the resulting cover directly.
 
 ## Credits and licensing
 
-Javi Lopez directed the investigation with extensive assistance from OpenAI Codex for mathematics, searches, programming, tests and preparation and revision of the text. See [sources](THIRD-PARTY-NOTICES.md), [citation](CITATION.cff), [MIT for code](LICENSE) and [CC BY 4.0 for text and data](LICENSE-DATA).
+Javi Lopez directed the investigation with extensive assistance from OpenAI Codex for mathematics, searches, programming, tests and preparation and revision of the text. See [sources](THIRD-PARTY-NOTICES.md), [citation](CITATION.cff), [MIT for the Python and C++ code](LICENSE), [Apache 2.0 for the formal directory](formal/LICENSE-APACHE) and [CC BY 4.0 for text and data](LICENSE-DATA).

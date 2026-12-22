@@ -5,10 +5,10 @@ authors:
   - family-names: Lopez
     given-names: Javi
 type: software
-version: "1.0.0"
-license: MIT
+version: "1.0.1"
+license: [MIT, Apache-2.0]
 repository-code: "https://github.com/Javilop/erdos-719-double-insertions"
-date-released: 2026-12-18
+date-released: 2026-12-22
 preferred-citation:
   type: unpublished
   title: "Two simultaneous insertions around a packing row"

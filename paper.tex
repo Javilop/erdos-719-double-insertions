@@ -374,26 +374,36 @@ at most one private member. Include a surviving one in the
 two chosen to avoid the primary target.
 
 \heading{Books}
-Neither target contains the base. Each can touch at most one
-private member. With three or more tips we may therefore choose
-two including a live option. With two tips suppose both options
-are lost. Name the targets so that $T$ touches the row
-$V=H+d$ and touches $H+e$, while $S$ touches $H+f$.
-Then $T=V-b+e$ with $b\in H$.
+Neither target contains $H$. A target touching $V$ can exclude
+at most one tip, by Section~4. Suppose instead that $T$ excludes
+two tips $e,f$. Then $T$ consists of $e,f$ and two points of $H$,
+so it avoids $V$ and $S$ touches $V$. Both tips lie in $U$.
+Indeed, if $e\notin U$, then $U\cap T\subseteq H+f$, contrary
+to privacy. Likewise for $f$. Since $|U\cap V|=2$, we have
+$U\ol V=\{e,f\}$. The point added to $V$ to form $S$ belongs
+to this pair, as $|S\cap U|=3$. Thus $S$ excludes one of the
+same two tips.
 
-The active row $U$ is another owner of $T$. By the argument
-of Section~4 we can write
-\[
-  H=\{b,c,g\},\qquad T=\{c,d,g,e\},\qquad U=\{d,g,e,h\}
-\]
-with $h$ outside $V+e$ and $h\ne f$. In particular $U$ meets
-$H+f$ in only $g$. But $S$ differs from $U$ in one point, so
-it cannot touch $H+f$. This contradiction provides the live
-option also for a book with two tips.
+Consequently at most two tips are excluded in total. With
+three or more tips choose two including a live one. If both
+tips of a two-tip book were excluded, the preceding argument
+shows that some target touching $V$ excludes a tip. Name this
+target $T$ and this tip $e$. Section~4 applied to the other
+owner $U$ of $T$ gives $|U\cap(H+f)|\le1$. As $S$ differs
+from $U$ in one point, it cannot touch $H+f$, a contradiction.
 
 The options are private, so all avoidances against other rows
 required by Lemma~3 hold. The designation of the primary target
 in that lemma does not constrain a book list.
+
+\medskip
+{\small\itshape Correction, 22 December 2026.}
+{\small The first version bounded the number of tips excluded by
+each target separately by one. This requires contact with $V$.
+For example, with $U,T,S$ as in Section~5, take $V=0245$,
+$H=245$ and tips $1,3,6$. Then $T$ touches $1245$ and $2345$,
+while $S$ touches $2345$. This illustrates the local count
+before the packing contradiction.}
 
 \newsec{10}{Finishing the cover}
 Each row of $\mathcal V$ shares exactly two points with $U$
