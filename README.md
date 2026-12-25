@@ -34,6 +34,8 @@ bash ci/check.sh
 
 Use Python 3.10+, a C++20 compiler and, for the formal part only, Lean 4.36.0 with the pinned Mathlib. The proof of Lemma 3 is computer-assisted. One program [enumerates 28,171,657 equality patterns](checks/enumerate.cpp). Another [checks minimal obstructions](checks/cores.py) by generating rows before options. Written arguments connect these calculations to the general statement. The [cover constructor](checks/construct.py) takes the maximum packing as an input hypothesis and checks the resulting cover directly.
 
+A [separate verification guide](VERIFICATION-GUIDE-vjnkh3.md) checks these written arguments in Sections 7–11 step by step, together with Section 13.
+
 ## Credits and licensing
 
 Javi Lopez directed the investigation with extensive assistance from OpenAI Codex for mathematics, searches, programming, tests and preparation and revision of the text. See [sources](THIRD-PARTY-NOTICES.md), [citation](CITATION.cff), [MIT for the Python and C++ code](LICENSE), [Apache 2.0 for the formal directory](formal/LICENSE-APACHE) and [CC BY 4.0 for text and data](LICENSE-DATA).
