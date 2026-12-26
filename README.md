@@ -18,6 +18,15 @@ The [corrected argument on page 9](paper.pdf#page=9) bounds the **union** of the
 
 The Lean proofs [atMostTwo, livePage and menuExists](formal/Books.lean) cover this step on actual finite sets. [Glue.lean](formal/Glue.lean) proves the component argument of Section 10, taking the finite selection lemma and availability of private lists as hypotheses. The [verification guide](checks/README.md) specifies how the written, computational and formal parts fit together.
 
+## Response tables for Lemma 3
+
+[The short certificate and replay instructions](RESPONSE-TABLES.md) explain how [one_question.py](checks/one_question.py) covers 6,132 cases with 18,300 positive response tables. The [minimal-menu enumeration](checks/lemma3_min.py), [transcription tests](checks/thm.py) and [fixed examples](checks/ex12.py) cited in the [verification guide](VERIFICATION-GUIDE-vjnkh3.md) are now included. The article and formal files are unchanged.
+
+```sh
+python3 -E -B checks/one_question.py
+python3 -E -B checks/ex12.py
+```
+
 ## Reproduction
 
 ```sh

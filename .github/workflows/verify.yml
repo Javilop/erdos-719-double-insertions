@@ -33,6 +33,27 @@ jobs:
             cat results/insertions.txt results/book.txt results/menus.txt
             echo '~~~'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Check response tables, row patterns and fixed controls
+        run: |
+          set -euo pipefail
+          python3 -E -B checks/one_question.py | tee results/response-tables.txt
+          python3 -E -B checks/ex12.py | tee results/fixed-examples.txt
+          (
+            cd checks
+            python3 -E -B - <<'PY'
+          from collections import Counter
+          from lemma3_min import row_sets
+          counts = Counter(len(rows) for rows, _ in row_sets())
+          assert sorted(counts.items()) == list(enumerate([1, 11, 49, 130, 207, 189, 77]))
+          print("Minimal-menu generator, rows only", sorted(counts.items()))
+          PY
+          ) | tee results/rows-only.txt
+          {
+            echo "### Response tables and fixed controls"
+            echo '~~~text'
+            cat results/response-tables.txt results/fixed-examples.txt results/rows-only.txt
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: local-tests
